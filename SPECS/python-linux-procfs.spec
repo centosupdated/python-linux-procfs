@@ -5,7 +5,7 @@
 
 Name: python-linux-procfs
 Version: 0.4.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
@@ -43,6 +43,9 @@ rm -rf %{buildroot}
 %doc COPYING
 
 %changelog
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.4.6-2
+- Mass rebuild 2013-12-27
+
 * Wed Jun 14 2013 Jiri Kastner <jkastner@redhat.com> - 0.4.6-1
 - updated to 0.4.6
 
