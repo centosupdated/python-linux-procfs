@@ -2,7 +2,7 @@
 %{!?python_ver: %define python_ver %(%{__python} -c "import sys ; print sys.version[:3]")}
 
 Name: python-linux-procfs
-Version: 0.4.9
+Version: 0.4.11
 Release: 4%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
@@ -14,8 +14,10 @@ URL: https://git.kernel.org/pub/scm/libs/python/python-linux-procfs/python-linux
 # cd python-linux-procfs
 # git archive --format=tar --prefix=python-linux-procfs-%%{version}/ v%%{version} | bzip2 -c > python-linux-procfs-%%{version}.tar.bz2
 Source: https://git.kernel.org/pub/scm/libs/python/python-linux-procfs/python-linux-procfs.git/snapshot/%{name}-%{version}.tar.bz2
-Patch1: pidstats-fix-documentation-indentation.patch
-Patch2: fix-parse_affinity-for-CPU-numbers-greater-than-31.patch
+
+# PATCHES
+Patch1: pflags_Use_argparse_to_create_help_option.patch
+Patch2: pflags_ignore_non-existent_pids.patch
 
 BuildArch: noarch
 BuildRequires: python-devel
@@ -52,6 +54,22 @@ rm -rf %{buildroot}
 %doc COPYING
 
 %changelog
+* Tue Dec 04 2018 John Kacur <jkacur@redhat.com> - 0.4.11-4
+- Need to apply the patch in prep
+Resolves: rhbz#1654311
+
+* Mon Dec 03 2018 John Kacur <jkacur@redhat.com> - 0.4.11-3
+- Ignore non-existent pids
+Resolves: rhbz#1654311
+
+* Mon Dec 03 2018 John Kacur <jkacur@redhat.com> - 0.4.11-2
+- Use argparse to create a help option
+Resolves: rhbz#1654700
+
+* Fri Nov 30 2018 John Kacur <jkacur@redhat.com> - 0.4.11-1
+- Upgrade to upstream v0.4-11
+Resolves: rhbz#1654726
+
 * Thu May 31 2018 John Kacur <jkacur@redhat.com> - 0.4.9-4
 - Fix upstream URL reference and source
 Resolves: rhbz#1583961
