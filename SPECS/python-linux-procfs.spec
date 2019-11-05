@@ -1,6 +1,6 @@
 Name: python-linux-procfs
 Version: 0.6
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
@@ -58,6 +58,10 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Wed Apr 03 2019 Clark Williams <williams@redhat.com> - 0.6-7
+- OSCI gating framework added
+Resolves: rhbz#1682424
+
 * Mon Jan 28 2019 John Kacur <jkacur@redhat.com> - 0.6-6
 - fix refreshing the cache
 - fix removing vanished processes in pidstats
