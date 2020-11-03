@@ -1,6 +1,6 @@
 Name: python-linux-procfs
-Version: 0.6
-Release: 7%{?dist}
+Version: 0.6.2
+Release: 2%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
@@ -20,11 +20,7 @@ Obsoletes: python-linux-procfs
 Abstractions to extract information from the Linux kernel /proc files.
 
 # PATCHES
-Patch1: procfs-Reduce-not-in-python3-by-default.patch
-Patch2: pflags_use_argparse_to_create_help_option.patch
-Patch3: pflags_Ignore_non-existent_pids.patch
-Patch4: sysctl-Fix-refreshing-cache.patch
-Patch5: procfs-Fix-removing-vanished-processes-in-pidstats.patch
+Patch1: python-linux-procfs-Fix-import-of-utilist.patch
 
 %description %_description
 
@@ -58,6 +54,15 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Wed Jun 24 2020 John Kacur <jkacur@redhat.com> - 0.6.2-2
+- Resolves: rhbz#1850391
+
+* Mon Jun 22 2020 John Kacur <jkacur@redhat.com> - 0.6.2-1
+- Add bitmasklist_test
+- Clean-ups including using a more modern python spacing, tabbing, etc
+- Fix to parse number of cpus correctly on s390(x)
+Resolves: rhbz#1849215
+
 * Wed Apr 03 2019 Clark Williams <williams@redhat.com> - 0.6-7
 - OSCI gating framework added
 Resolves: rhbz#1682424
