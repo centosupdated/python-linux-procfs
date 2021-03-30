@@ -1,26 +1,20 @@
 Name: python-linux-procfs
-Version: 0.6.2
-Release: 2%{?dist}
+Version: 0.6.3
+Release: 1%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
-Source: https://git.kernel.org/pub/scm/libs/python/python-linux-procfs/python-linux-procfs.git/snapshot/%{name}-%{version}.tar.xz
-URL: https://git.kernel.org/pub/scm/libs/python/python-linux-procfs/python-linux-procfs.git
-# If upstream does not provide tarballs, to generate
-# git clone git://git.kernel.org/pub/scm/libs/python/python-linux-procfs/python-linux-procfs.git
-# cd python-linux-procfs
-# git archive --format=tar --prefix=python-linux-procfs-%%{version}/ v%%{version} | xz -c > python-linux-procfs-%%{version}.tar.xz
+URL: https://git.kernel.org/pub/scm/libs/python/%{name}/%{name}.git
+Source: https://www.kernel.org/pub/software/libs/python/%{name}/%{name}-0.6.3.tar.xz
 BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
-Obsoletes: python-linux-procfs
 
 %global _description\
 Abstractions to extract information from the Linux kernel /proc files.
 
 # PATCHES
-Patch1: python-linux-procfs-Fix-import-of-utilist.patch
 
 %description %_description
 
@@ -42,9 +36,6 @@ Requires: python3-six
 rm -rf %{buildroot}
 %py3_install
 
-%clean
-rm -rf %{buildroot}
-
 %files -n python3-linux-procfs
 %defattr(0755,root,root,0755)
 %{_bindir}/pflags
@@ -54,8 +45,14 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Tue Jan 12 2021 John Kacur <jkacur@redhat.com> - 0.6.3-1
+- Rebase to latest upstream
+- Correct URL and Source
+- Simplify specfile
+Resolves: rhbz#1890557
+
 * Wed Jun 24 2020 John Kacur <jkacur@redhat.com> - 0.6.2-2
-- Resolves: rhbz#1850391
+Resolves: rhbz#1850391
 
 * Mon Jun 22 2020 John Kacur <jkacur@redhat.com> - 0.6.2-1
 - Add bitmasklist_test
