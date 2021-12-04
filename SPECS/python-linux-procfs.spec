@@ -1,6 +1,6 @@
 Name: python-linux-procfs
 Version: 0.6.3
-Release: 1%{?dist}
+Release: 3%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
@@ -15,6 +15,9 @@ BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 Abstractions to extract information from the Linux kernel /proc files.
 
 # PATCHES
+Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
+Patch2: python-linux-procfs-Propagate-error-to-user-if-a-pid.patch
+Patch3: python-linux-procfs-pflags-Handle-pids-that-complete.patch
 
 %description %_description
 
@@ -45,6 +48,15 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Tue Nov 23 2021 John Kacur <jkacur@redhat.com> - 0.6.3-3
+- Propagate error to user if pid completed
+- Handle pid completed in pflags
+Resolves: rhbz#1820709
+
+* Fri Nov 19 2021 John Kacur <jkacur@redhat.com> - 0.6.3-2
+- Fix traceback with non-utf8 chars
+Resolves: rhbz#2016204
+
 * Tue Jan 12 2021 John Kacur <jkacur@redhat.com> - 0.6.3-1
 - Rebase to latest upstream
 - Correct URL and Source
