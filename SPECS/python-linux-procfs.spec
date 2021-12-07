@@ -1,11 +1,6 @@
-%if 0%{?fedora}
-%else
-%global without_python3 1
-%endif
-
 Name: python-linux-procfs
 Version: 0.6.3
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 URL: https://git.kernel.org/pub/scm/libs/python/%{name}/%{name}.git
@@ -16,6 +11,9 @@ BuildRequires: python3-setuptools
 
 %global _description\
 Abstractions to extract information from the Linux kernel /proc files.
+
+# PATCHES
+Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
 
 %description %_description
 
@@ -46,6 +44,10 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Mon Nov 22 2021 John Kacur <jkacur@redhat.com> - 0.6.3-3
+- Fix traceback with non-utf8 chars
+Resolves: rhbz#2022530
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 0.6.3-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
