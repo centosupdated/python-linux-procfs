@@ -1,6 +1,6 @@
 Name: python-linux-procfs
 Version: 0.6.3
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
@@ -18,6 +18,8 @@ Abstractions to extract information from the Linux kernel /proc files.
 Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
 Patch2: python-linux-procfs-Propagate-error-to-user-if-a-pid.patch
 Patch3: python-linux-procfs-pflags-Handle-pids-that-complete.patch
+Patch4: python-linux-procfs-Various-clean-ups.patch
+Patch5: python-linux-procfs-Fix-UnicodeDecodeError.patch
 
 %description %_description
 
@@ -48,6 +50,11 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Thu Dec 09 2021 John Kacur <jkacur@redhat.com> - 0.6.3-4
+- various clean-ups including using 'with' context managers in try-except
+- Fix to ignore UnicodeDecodeError when it occurs
+Resolves: rhbz#2016204
+
 * Tue Nov 23 2021 John Kacur <jkacur@redhat.com> - 0.6.3-3
 - Propagate error to user if pid completed
 - Handle pid completed in pflags
