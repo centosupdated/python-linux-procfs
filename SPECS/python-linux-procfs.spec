@@ -1,6 +1,6 @@
 Name: python-linux-procfs
 Version: 0.6.3
-Release: 3%{?dist}
+Release: 5%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 URL: https://git.kernel.org/pub/scm/libs/python/%{name}/%{name}.git
@@ -14,6 +14,10 @@ Abstractions to extract information from the Linux kernel /proc files.
 
 # PATCHES
 Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
+Patch2: python-linux-procfs-Propagate-error-to-user-if-a-pid.patch
+Patch3: python-linux-procfs-pflags-Handle-pids-that-complete.patch
+Patch4: python-linux-procfs-Various-clean-ups.patch
+Patch5: python-linux-procfs-Fix-UnicodeDecodeError.patch
 
 %description %_description
 
@@ -21,7 +25,7 @@ Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
 Summary: %summary
 %{?python_provide:%python_provide python3-linux-procfs}
 
-Requires: python3-six
+Requires: python3
 
 %description -n python3-linux-procfs %_description
 
@@ -44,6 +48,16 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Mon Dec 13 2021 John Kacur <jkacur@redhat.com> - 0.6.3-5
+- various clean-ups including using 'with' context managers in try-except
+- Fix to ignore UnicodeDecodeError when it occurs
+Resolves: rhbz#2031717
+
+* Tue Nov 23 2021 John Kacur <jkacur@redhat.com> - 0.6.3-4
+- Propagate error to user if pid completed
+- Handle pid completed in pflags
+Resolves: rhbz#2012288
+
 * Mon Nov 22 2021 John Kacur <jkacur@redhat.com> - 0.6.3-3
 - Fix traceback with non-utf8 chars
 Resolves: rhbz#2022530
