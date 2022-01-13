@@ -1,11 +1,11 @@
 Name: python-linux-procfs
-Version: 0.6.3
-Release: 4%{?dist}
+Version: 0.7.0
+Release: 1%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
 URL: https://git.kernel.org/pub/scm/libs/python/%{name}/%{name}.git
-Source: https://www.kernel.org/pub/software/libs/python/%{name}/%{name}-0.6.3.tar.xz
+Source: https://www.kernel.org/pub/software/libs/python/%{name}/%{name}-%{version}.tar.xz
 BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
@@ -15,11 +15,6 @@ BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 Abstractions to extract information from the Linux kernel /proc files.
 
 # PATCHES
-Patch1: python-linux-procfs-Fix-traceback-with-non-utf8-char.patch
-Patch2: python-linux-procfs-Propagate-error-to-user-if-a-pid.patch
-Patch3: python-linux-procfs-pflags-Handle-pids-that-complete.patch
-Patch4: python-linux-procfs-Various-clean-ups.patch
-Patch5: python-linux-procfs-Fix-UnicodeDecodeError.patch
 
 %description %_description
 
@@ -50,6 +45,10 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Tue Jan 11 2022 John Kacur <jkacur@redhat.com> - 0.7.0-1
+- Rebase to upstream version python-linux-procfs-0.7.0
+Resolves: rhbz#2031158
+
 * Thu Dec 09 2021 John Kacur <jkacur@redhat.com> - 0.6.3-4
 - various clean-ups including using 'with' context managers in try-except
 - Fix to ignore UnicodeDecodeError when it occurs
