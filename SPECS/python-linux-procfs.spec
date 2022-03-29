@@ -1,11 +1,11 @@
 Name: python-linux-procfs
-Version: 0.6.3
+Version: 0.7.0
 Release: 1%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
 Group: System Environment/Libraries
 URL: https://git.kernel.org/pub/scm/libs/python/%{name}/%{name}.git
-Source: https://www.kernel.org/pub/software/libs/python/%{name}/%{name}-0.6.3.tar.xz
+Source: https://www.kernel.org/pub/software/libs/python/%{name}/%{name}-%{version}.tar.xz
 BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
@@ -45,6 +45,24 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Tue Jan 11 2022 John Kacur <jkacur@redhat.com> - 0.7.0-1
+- Rebase to upstream version python-linux-procfs-0.7.0
+Resolves: rhbz#2031158
+
+* Thu Dec 09 2021 John Kacur <jkacur@redhat.com> - 0.6.3-4
+- various clean-ups including using 'with' context managers in try-except
+- Fix to ignore UnicodeDecodeError when it occurs
+Resolves: rhbz#2016204
+
+* Tue Nov 23 2021 John Kacur <jkacur@redhat.com> - 0.6.3-3
+- Propagate error to user if pid completed
+- Handle pid completed in pflags
+Resolves: rhbz#1820709
+
+* Fri Nov 19 2021 John Kacur <jkacur@redhat.com> - 0.6.3-2
+- Fix traceback with non-utf8 chars
+Resolves: rhbz#2016204
+
 * Tue Jan 12 2021 John Kacur <jkacur@redhat.com> - 0.6.3-1
 - Rebase to latest upstream
 - Correct URL and Source
