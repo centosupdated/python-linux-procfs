@@ -1,5 +1,5 @@
 Name: python-linux-procfs
-Version: 0.7.0
+Version: 0.7.1
 Release: 1%{?dist}
 License: GPLv2
 Summary: Linux /proc abstraction classes
@@ -43,6 +43,10 @@ rm -rf %{buildroot}
 %license COPYING
 
 %changelog
+* Fri Nov 18 2022 John Kacur <jkacur@redhat.com> - 0.7.1-1
+- Rebase to upstream version python-linux-procfs-0.7.1
+Resolves: rhbz#2121520
+
 * Tue Jan 11 2022 John Kacur <jkacur@redhat.com> - 0.7.0-1
 - Rebase to upstream version python-linux-procfs-0.7.0
 Resolves: rhbz#2031156
